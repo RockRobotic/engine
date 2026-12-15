@@ -8,6 +8,8 @@
         "noEmit": true,
         "paths": {
             "examples/context": ["./iframe/context.mjs"],
+            // Shared scripts live outside the examples package and need the same engine types.
+            "playcanvas": ["../build/playcanvas.d.ts"],
             "playcanvas/scripts/*": ["../scripts/*"],
             "examples/assets/*": ["./assets/*"]
         },
