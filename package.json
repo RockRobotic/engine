@@ -86,7 +86,7 @@
     "publint": "0.3.24",
     "rollup": "4.63.3",
     "rollup-plugin-dts": "6.5.1",
-    "serve": "14.2.6",
+    "serve": "14.2.8",
     "sinon": "22.1.0",
     "turbo": "2.10.13",
     "typedoc": "0.28.20",
