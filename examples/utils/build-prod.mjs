@@ -23,6 +23,7 @@ import {
     writeShareHtml
 } from './build-examples.mjs';
 import { createdLog, failedLog, startLog } from './log.mjs';
+import { buildMonacoEditorChunk, MONACO_EDITOR_CHUNK } from './monaco-dompurify.mjs';
 import { buildTarget } from '../../utils/esbuild-build-target.mjs';
 import { revision, version } from '../../utils/rollup-version-revision.mjs';
 import { buildTypes } from '../../utils/types-build-target.mjs';
@@ -239,7 +240,9 @@ export const buildProd = async () => {
     await loadExampleMetaData();
     startLog('examples', 'dist');
     const start = performance.now();
+    const monacoChunk = await buildMonacoEditorChunk();
     await timed('static files', 'dist static files', () => copyTargets(STATIC_TARGETS, false));
+    await fs.promises.writeFile(`dist${MONACO_EDITOR_CHUNK}`, monacoChunk);
     await Promise.all([
         buildExampleSupport(),
         buildEngine(),
