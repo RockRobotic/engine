@@ -21,6 +21,7 @@ import {
     slash,
     transformSource
 } from './build-examples.mjs';
+import { buildMonacoEditorChunk, MONACO_EDITOR_CHUNK } from './monaco-dompurify.mjs';
 import { createdLog, startLog } from './log.mjs';
 import { buildTypes } from '../../utils/types-build-target.mjs';
 
@@ -581,6 +582,15 @@ export const examplesDevServer = ({ hmr = true } = {}) => {
          */
         async configureServer(server) {
             await loadExampleMetaData();
+
+            const monacoChunk = await buildMonacoEditorChunk();
+            server.middlewares.use((req, res, next) => {
+                if (req.url?.split('?')[0] === MONACO_EDITOR_CHUNK) {
+                    sendText(res, monacoChunk, 'text/javascript; charset=utf-8');
+                    return;
+                }
+                next();
+            });
 
             // reported rather than thrown, unlike in the production build, so a stale redirect
             // does not take the dev server down
